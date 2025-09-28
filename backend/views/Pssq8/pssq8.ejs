@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Succession Planning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none; /* Initially hidden */
+        }
+
+        .container.active {
+            display: block; /* Show the active container */
+        }
+
+        .navbar {
+            width: 92%;
+            background-color: #E5E5E5;
+            display: flex;
+            align-items: flex-start;
+            justify-content: left;
+            padding: 10px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-bottom: 30px;
+            margin-left: 20px;
+            border-radius: 5px;
+        }
+
+        .icon {
+            font-size: 30px;
+            position: absolute;
+            left: -32px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            padding: 5px;
+            color: #008080;
+        }
+
+        .timer {
+            position: absolute;
+            top: -1px;
+            right: -90px;
+            padding: 6px 17px;
+            border-radius: 5px;
+            font-size: 1em;
+            color: #333333;
+            border: 6px solid #4F709C;
+        }
+
+        .title {
+            color: #4F709C;
+            font-weight: 600;
+            white-space: nowrap;
+            
+        }
+
+        .question h2 {
+            margin-bottom: 15px;
+            color: #000000;
+            letter-spacing: 0px;
+            font-size: 16px;
+        }
+
+        .question p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #000000;
+            font-weight: 550;
+            text-align: left;
+            margin-left: 100px;
+            margin-right: 50px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            background-color: #008080;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .pagination span {
+            font-weight: bold;
+            color: #6481A8;
+            font-size: 12px;
+        }
+
+        .lines {
+            width: 80%;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+
+        .Summary {
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+           .lines {
+            width: 80%;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+
+        .lines input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #333;
+            margin-bottom: 3px;
+            font-size: 14px;
+            display: block;
+            /* padding: 5px; */
+        }
+
+        .container.active {
+            display: block; /* Show the active container */
+        }
+
+        .lines input:focus {
+            outline: none;
+            border-bottom: 1px solid #008080;
+        }
+
+        .button .edit-btn {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background-color: white;
+            color: #333;
+            border: 1px solid #008080;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .button .edit-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .summary{
+          text-align: left;
+          font-weight: 490;
+          margin-bottom: 30px;
+          font-size: 14px;
+          margin-left: 90px;
+          margin-right: 60px;
+        }
+
+        .Summaryy{
+            text-align: left;
+            font-weight:490;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 12px;
+        }  
+
+        .question1 p {
+            color: #000000;
+            letter-spacing: 0.2px;
+            font-weight:700
+        }
+
+        .question1 p {
+            font-size: 15px;
+            margin-bottom: 40px;
+            color: #000000;
+            font-weight: 450;
+            text-align: left;
+          }
+
+        .navbar-image {
+        height: 10px; /* Adjust the size of the image */
+        width: 40px;  /* You can change it based on the image's aspect ratio */
+        border-radius: 50%;
+        margin-left: 120px;
+        margin-top: 7px;
+        cursor: pointer;
+        }
+
+        .options-list {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 110px;
+        margin-top: -30px;
+        }
+
+        .options-list3 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 225px;
+        margin-top: -30px;
+        }
+
+        .options-list4 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 160px;
+        margin-top: -30px;
+        }
+
+
+      .options {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .options-list p {
+      /* margin: 5px 0; */
+      font-size: 15px;
+    }
+
+    .option {
+      background-color: #f0f0f0;
+      padding: 15px 20px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      /* box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); */
+      box-shadow: 0px 4px 0px 0px #00000040;
+    }
+
+    .option:hover {
+      background-color: #e0e0e0;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .option.selected {
+        background-color: black;
+        color: white;
+    }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: white;
+        min-width: 50px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+        z-index: 1;
+    }
+  
+    .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+    }
+  
+    .dropdown-content a:hover {
+        background-color: #ddd;
+    }
+  
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    </style>
+</head>
+<body>
+    <!--col8(part8)-->
+<!--ques16--><!-- Content 2 -->
+<div class="container active " id="page1"> 
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        <div class="dropdown">
+           <img src="/images/dropdown.svg" alt="Dropdown Icon" class="navbar-image">
+            
+            <div class="dropdown-content">
+              <a href="/index.html">Part 1</a>
+              <a href="/index.html?page=12">Part 2</a>
+            <a href="/index.html?page=19">Part 3</a>
+            <a href="/index.html?page=29">Part 4</a>
+                <a href="/publicR/index">Part 5</a>
+                <a href="/Team6/team6">Part 6</a>
+                <a href="/Plan7/plan7">Part 7</a>
+                <a href="/Pssq8/pssq8">Part 8</a>
+                <a href="/Oral9/oral9">Part 9</a>
+                <a href="/Basic1/basic1">Part 10</a>
+            </div>
+        </div>
+    </div>
+
+  <div class="question">
+      <h2>Problem-Solving Style Questionnaire</h2>
+      <p >1. Most people think that I am objective and logical.
+      </p>
+  </div>
+  <div class="options">
+    <button class="option">Strongly Agree</button>
+    <button class="option">Slightly Agree</button>
+    <button class="option">Not Sure</button>
+    <button class="option">Slightly Disagree</button>
+    <button class="option">Strongly Disagree</button>
+  </div>
+  <div class="pagination">
+    <a href="/Plan7/plan7">
+      <button id="prevBtn1">← PREVIOUS</button>
+    </a> 
+
+      
+    <span>105/172</span> 
+    <button id="nextBtn1">NEXT →</button> 
+</div>
+</div>  
+</div>
+
+<!--ques16--><!-- Content 2 -->
+<div class="container" id="page2"> 
+  <div class="navbar">
+      <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+      
+  </div>
+
+  <div class="question">
+      <h2>Problem-Solving Style Questionnaire</h2>
+      <p >2. Most people would say that I am emotional and rather motivating.
+      </p>
+  </div>
+  <div class="options">
+    <button class="option">Strongly Agree</button>
+    <button class="option">Slightly Agree</button>
+    <button class="option">Not Sure</button>
+    <button class="option">Slightly Disagree</button>
+    <button class="option">Strongly Disagree</button>
+  </div>
+  <div class="pagination">
+    <button id="prevBtn2">← PREVIOUS</button> 
+    <span>106/172</span> 
+    <button id="nextBtn2">NEXT →</button> 
+</div>
+</div>  
+</div>
+<!--ques16--><!-- Content 2 -->
+<div class="container" id="page3"> 
+  <div class="navbar">
+      <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+      
+  </div>
+
+  <div class="question">
+      <h2>Problem-Solving Style Questionnaire</h2>
+      <p >3. Most people believe that I know the details of my job and do it very accurately.
+      </p>
+  </div>
+  <div class="options">
+    <button class="option">Strongly Agree</button>
+    <button class="option">Slightly Agree</button>
+    <button class="option">Not Sure</button>
+    <button class="option">Slightly Disagree</button>
+    <button class="option">Strongly Disagree</button>
+  </div>
+  <div class="pagination">
+    <button id="prevBtn3">← PREVIOUS</button> 
+    <span>107/172</span> 
+    <button id="nextBtn3">NEXT →</button> 
+</div>
+</div>  
+</div><!--ques16--><!-- Content 2 -->
+<div class="container" id="page4"> 
+  <div class="navbar">
+      <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+      
+  </div>
+
+  <div class="question">
+      <h2>Problem-Solving Style Questionnaire</h2>
+      <p >4. Most people agree that I am a complex and intellectual person.
+      </p>
+  </div>
+  <div class="options">
+    <button class="option">Strongly Agree</button>
+    <button class="option">Slightly Agree</button>
+    <button class="option">Not Sure</button>
+    <button class="option">Slightly Disagree</button>
+    <button class="option">Strongly Disagree</button>
+  </div>
+  <div class="pagination">
+    <button id="prevBtn4">← PREVIOUS</button> 
+    <span>108/172</span> 
+    <button id="nextBtn4">NEXT →</button> 
+</div>
+</div>  
+</div><!--ques16--><!-- Content 2 -->
+<div class="container" id="page5"> 
+  <div class="navbar">
+      <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+      
+  </div>
+
+  <div class="question">
+      <h2>Problem-Solving Style Questionnaire</h2>
+      <p >5. I tend to focus on immediate problems and let others worry about the distant future.
+      </p>
+  </div>
+  <div class="options">
+    <button class="option">Strongly Agree</button>
+    <button class="option">Slightly Agree</button>
+    <button class="option">Not Sure</button>
+    <button class="option">Slightly Disagree</button>
+    <button class="option">Strongly Disagree</button>
+  </div>
+  <div class="pagination">
+    <button id="prevBtn5">← PREVIOUS</button> 
+    <span>109/172</span> 
+    <button id="nextBtn5">NEXT →</button> 
+</div>
+</div>  
+</div><!--ques16--><!-- Content 2 -->
+<div class="container" id="page6"> 
+  <div class="navbar">
+      <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+      
+  </div>
+
+  <div class="question">
+      <h2>Problem-Solving Style Questionnaire</h2>
+      <p >6. I try to please others and need occasional praise myself.
+      </p>
+  </div>
+  <div class="options">
+    <button class="option">Strongly Agree</button>
+    <button class="option">Slightly Agree</button>
+    <button class="option">Not Sure</button>
+    <button class="option">Slightly Disagree</button>
+    <button class="option">Strongly Disagree</button>
+  </div>
+  <div class="pagination">
+    <button id="prevBtn6">← PREVIOUS</button> 
+    <span>110/172</span> 
+    <button id="nextBtn6">NEXT →</button> 
+</div>
+</div>  
+</div><!--ques16--><!-- Content 2 -->
+<div class="container" id="page7"> 
+  <div class="navbar">
+      <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+      
+  </div>
+
+  <div class="question">
+      <h2>Problem-Solving Style Questionnaire</h2>
+      <p >7. When I face a problem, I try to analyze all the facts and put them in systematic order.
+      </p>
+  </div>
+  <div class="options">
+    <button class="option">Strongly Agree</button>
+    <button class="option">Slightly Agree</button>
+    <button class="option">Not Sure</button>
+    <button class="option">Slightly Disagree</button>
+    <button class="option">Strongly Disagree</button>
+  </div>
+  <div class="pagination">
+    <button id="prevBtn7">← PREVIOUS</button> 
+    <span>111/172</span> 
+    <button id="nextBtn7">NEXT →</button> 
+</div>
+</div>  
+<div class="container" id="page8">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >8. I'm more interested in long-range implications and am often bored with minor here and now.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn8">← PREVIOUS</button>
+      <span>112/172</span>
+      <button id="nextBtn8">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page9">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >9. I'm usually more people oriented than task oriented.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn9">← PREVIOUS</button>
+      <span>113/172</span>
+      <button id="nextBtn9">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page10">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >10. Before I put energy into a project, I want to know what's in it for me.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn10">← PREVIOUS</button>
+      <span>114/172</span>
+      <button id="nextBtn10">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page11">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >11. I normally solve problems quickly without wasting a lot of time on details.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn11">← PREVIOUS</button>
+      <span>115/172</span>
+      <button id="nextBtn11">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page12">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >12. When I have a job to do, I do it, even if others' feelings might get hurt in the process.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn12">← PREVIOUS</button>
+      <span>116/172</span>
+      <button id="nextBtn12">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page13">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >13. I get bored with routine and prefer to deal with new and complicated challenges. 
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn13">← PREVIOUS</button>
+      <span>117/172</span>
+      <button id="nextBtn13">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page14">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >14. I'm a pretty good judge as to how others feel about problems.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn14">← PREVIOUS</button>
+      <span>118/172</span>
+      <button id="nextBtn14">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page15">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >15. I don't let problems upset me, no matter how difficult they are.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn15">← PREVIOUS</button>
+      <span>119/172</span>
+      <button id="nextBtn15">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page16">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >16. I like to do things that I do well, but I'm not comfortable trying to learn new skills.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn16">← PREVIOUS</button>
+      <span>120/172</span>
+      <button id="nextBtn16">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page17">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >17. I prefer harmony in a work group-otherwise efficiency suffers.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn17">← PREVIOUS</button>
+      <span>121/172</span>
+      <button id="nextBtn17">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page18">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >18. I really enjoy solving new problems.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn18">← PREVIOUS</button>
+      <span>122/172</span>
+      <button id="nextBtn18">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page19">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >19. I am a quick learner, but I don't like theoretical, futuristic concepts.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn19">← PREVIOUS</button>
+      <span>123/172</span>
+      <button id="nextBtn19">NEXT →</button>
+  </div>
+  </div>  
+  </div><!--ques16--><!-- Content 2 -->
+  <div class="container" id="page20">
+    <div class="navbar">
+        <div class="title">Part 8 - Problem- Solving Style Questionnaire</div>
+        <div class="dropdown">
+           <img src="/images/dropdown.svg" alt="Dropdown Icon" class="navbar-image">
+            
+            <div class="dropdown-content">
+              <a href="/index.html">Part 1</a>
+              <a href="/index.html?page=12">Part 2</a>
+            <a href="/index.html?page=19">Part 3</a>
+            <a href="/index.html?page=29">Part 4</a>
+                <a href="/publicR/index">Part 5</a>
+                <a href="/Team6/team6">Part 6</a>
+                <a href="/Plan7/plan7">Part 7</a>
+                <a href="/Pssq8/pssq8">Part 8</a>
+                <a href="/Oral9/oral9">Part 9</a>
+                <a href="/Basic1/basic1">Part 10</a>
+            </div>
+        </div>
+    </div>
+  
+    <div class="question">
+        <h2>Problem-Solving Style Questionnaire</h2>
+        <p >20. When necessary, I have no trouble making tough, hard-nosed decisions.
+        </p>
+    </div>
+    <div class="options">
+      <button class="option">Strongly Agree</button>
+      <button class="option">Slightly Agree</button>
+      <button class="option">Not Sure</button>
+      <button class="option">Slightly Disagree</button>
+      <button class="option">Strongly Disagree</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn20">← PREVIOUS</button>
+      <span>124/172</span>
+      <form method="GET" action="/Oral9/oral9"><button id="nextBtn20">NEXT →</button></form>
+  </div>
+  </div>  
+  </div>
+
+<!-- Script -->
+ <script>
+       
+        
+    document.addEventListener('DOMContentLoaded', () => {
+        const pages = document.querySelectorAll('.container');
+        const options = document.querySelectorAll('.option');
+        const prevButtons = document.querySelectorAll('[id^="prevBtn"]');
+        const nextButtons = document.querySelectorAll('[id^="nextBtn"]');
+        let currentPage = 0;
+        let responses = {}; // To store selected answers for each question
+    
+        const showPage = (index) => {
+            pages.forEach((page, i) => {
+                if (i === index) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+        };
+    
+        const selectOption = (event) => {
+            const selectedOption = event.target;
+            const currentOptions = pages[currentPage].querySelectorAll('.option');
+    
+            // Deselect previously selected options
+            currentOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+    
+            // Mark the clicked option as selected
+            selectedOption.classList.add('selected');
+    
+            // Store the response for the current question
+            responses[currentPage + 1] = selectedOption.innerText;
+        };
+    
+        // Deselect option when clicking outside of options
+        pages.forEach(page => {
+            page.addEventListener('click', (event) => {
+                // Check if the clicked element is NOT an option
+                if (!event.target.classList.contains('option')) {
+                    const currentOptions = page.querySelectorAll('.option');
+    
+                    // Remove selected class from all options
+                    currentOptions.forEach(option => {
+                        option.classList.remove('selected');
+                    });
+    
+                    // Remove response from the object
+                    delete responses[currentPage + 1];
+                }
+            });
+        });
+    
+        const handleNext = async () => {
+            const currentOptions = pages[currentPage].querySelectorAll('.option');
+            const selected = Array.from(currentOptions).find(option => option.classList.contains('selected'));
+            let selectedText = selected ? selected.innerText : null;
+    
+            // Don't store deselected questions in the database
+            if (!selectedText) {
+                console.log(`Question ${currentPage + 1} was deselected. No answer stored.`);
+            } else {
+                // Submit the response for the current question
+                const response = {
+                    questionId: currentPage + 1,
+                    selectedOption: selectedText,
+                    userId: '123' // Replace with the actual user ID
+                };
+    
+                try {
+                    const res = await fetch('http://localhost:5000/pssqs/submit-answer', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(response)
+                    });
+    
+                    if (!res.ok) throw new Error('Failed to submit answer.');
+                } catch (error) {
+                    console.error('Error submitting answer:', error);
+                    return;
+                }
+            }
+    
+            // Proceed to the next question
+            if (currentPage < pages.length - 1) {
+                currentPage++;
+                showPage(currentPage);
+            }/* else {
+                alert('You have completed the questionnaire!');
+            }*/
+        };
+    
+        const handlePrev = () => {
+            if (currentPage > 0) {
+                currentPage--;
+                showPage(currentPage);
+    
+                // Highlight previously selected option
+                const selectedText = responses[currentPage + 1];
+                const currentOptions = pages[currentPage].querySelectorAll('.option');
+    
+                currentOptions.forEach(option => {
+                    if (option.innerText === selectedText) {
+                        option.classList.add('selected');
+                    } else {
+                        option.classList.remove('selected');
+                    }
+                });
+            }
+        };
+    
+        // Add event listeners to options
+        options.forEach(option => {
+            option.addEventListener('click', selectOption);
+        });
+    
+        // Add event listeners to navigation buttons
+        nextButtons.forEach(button => {
+            button.addEventListener('click', handleNext);
+        });
+    
+        prevButtons.forEach(button => {
+            button.addEventListener('click', handlePrev);
+        });
+        // Add keyboard navigation
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+            handlePrev(); // Navigate to the previous page
+        } else if (event.key === 'ArrowRight') {
+            handleNext(); // Navigate to the next page
+        }
+    });
+    
+        // Show the first page initially
+        showPage(currentPage);
+    });
+    
+</script>
+</body>
+</html> 

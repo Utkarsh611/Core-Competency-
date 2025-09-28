@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Succession Planning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none; /* Initially hidden */
+        }
+
+        .container.active {
+            display: block; /* Show the active container */
+        }
+
+        .navbar {
+            width: 92%;
+            background-color: #E5E5E5;
+            display: flex;
+            align-items: flex-start;
+            justify-content: left;
+            padding: 10px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-bottom: 30px;
+            margin-left: 20px;
+            border-radius: 5px;
+        }
+
+        .icon {
+            font-size: 30px;
+            position: absolute;
+            left: -32px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            padding: 5px;
+            color: #008080;
+        }
+
+        .timer {
+            position: absolute;
+            top: -1px;
+            right: -90px;
+            padding: 6px 17px;
+            border-radius: 5px;
+            font-size: 1em;
+            color: #333333;
+            border: 6px solid #4F709C;
+        }
+
+        .title {
+            color: #4F709C;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .question h2 {
+            margin-bottom: 15px;
+            color: #000000;
+            letter-spacing: 0px;
+            font-size: 16px;
+        }
+
+        .question p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #000000;
+            font-weight: 550;
+            text-align: left;
+            margin-left: 100px;
+            margin-right: 50px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            background-color: #008080;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .pagination span {
+            font-weight: bold;
+            color: #6481A8;
+            font-size: 12px;
+        }
+
+        .lines {
+            width: 80%;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+
+        .Summary {
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+           .lines {
+            width: 80%;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+
+        .lines input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #333;
+            margin-bottom: 3px;
+            font-size: 14px;
+            display: block;
+            /* padding: 5px; */
+        }
+
+        .container.active {
+            display: block; /* Show the active container */
+        }
+
+        .lines input:focus {
+            outline: none;
+            border-bottom: 1px solid #008080;
+        }
+
+        .button .edit-btn {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background-color: white;
+            color: #333;
+            border: 1px solid #008080;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .button .edit-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .summary{
+          text-align: left;
+          font-weight: 490;
+          margin-bottom: 30px;
+          font-size: 14px;
+          margin-left: 90px;
+          margin-right: 60px;
+        }
+
+        .Summaryy{
+            text-align: left;
+            font-weight:490;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 12px;
+        }  
+
+        .question1 p {
+            color: #000000;
+            letter-spacing: 0.2px;
+            font-weight:700
+        }
+
+        .question1 p {
+            font-size: 15px;
+            margin-bottom: 40px;
+            color: #000000;
+            font-weight: 450;
+            text-align: left;
+          }
+
+        .navbar-image {
+        height: 10px; /* Adjust the size of the image */
+        width: 40px;  /* You can change it based on the image's aspect ratio */
+        border-radius: 50%;
+        margin-left: 100px;
+        margin-top: 7px;
+        cursor: pointer;
+        }
+
+        .options-list {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 110px;
+        margin-top: -30px;
+        }
+
+        .options-list3 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 225px;
+        margin-top: -30px;
+        }
+
+        .options-list4 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 160px;
+        margin-top: -30px;
+        }
+
+
+      .options {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .options-list p {
+      /* margin: 5px 0; */
+      font-size: 15px;
+    }
+
+    .option {
+      background-color: #f0f0f0;
+      /* padding: 15px 20px;*/
+      padding: 10px 8px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      /* box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); */
+      box-shadow: 0px 4px 0px 0px #00000040;
+    }
+
+    .option:hover {
+      background-color: #e0e0e0;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .option.selected {
+        background-color: black;
+        color: white;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: white;
+      min-width: 50px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1;
+  }
+
+  .dropdown-content a {
+      color: black;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+  }
+
+  .dropdown-content a:hover {
+      background-color: #ddd;
+  }
+
+  .dropdown:hover .dropdown-content {
+      display: block;
+  }
+
+    </style>
+</head>
+<body>
+    <!-- Page 1 Content -->
+<div class="container" id="page1">
+  <div class="navbar">
+    <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+    <div class="dropdown">
+       <img src="/images/dropdown.svg" alt="Dropdown Icon" class="navbar-image">
+        
+        <div class="dropdown-content">
+          <a href="/index.html">Part 1</a>
+          <a href="/index.html?page=12">Part 2</a>
+            <a href="/index.html?page=19">Part 3</a>
+            <a href="/index.html?page=29">Part 4</a>
+            <a href="/publicR/index">Part 5</a>
+            <a href="/Team6/team6">Part 6</a>
+            <a href="/Plan7/plan7">Part 7</a>
+            <a href="/Pssq8/pssq8">Part 8</a>
+            <a href="/Oral9/oral9">Part 9</a>
+            <a href="/Basic1/basic1">Part 10</a>
+        </div>
+    </div>
+</div>
+
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <h2>Instructions:</h2>
+        <p>Please read the following items, choose a response, and write it in the space after each item.
+  <br/><br/>
+          1. Never or almost never true of me<br/>
+          2. Generally not true of me<br/>
+          3. Somewhat true of me<br/>
+          4. Generally true of me<br/>
+          5. Always or almost always true of me</p>
+        <p >
+        </p>
+    </div>
+    
+    <div class="pagination">
+      <a href="/Pssq8/pssq8#page20">
+        <button id="prevBtn1">← PREVIOUS</button>
+      </a> 
+      
+      <span>125/172</span>
+      <button id="nextBtn1">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--ques1--><!-- Content 2 -->
+  <div class="container" id="page2">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >1. I think first of what I want to say in my native language and then construct the English sentence. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn2">← PREVIOUS</button>
+      <span>126/172</span>
+      <button id="nextBtn2">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page3">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >2. I think first of a sentence I already know in English and then try to change it to fit the situation. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn3">← PREVIOUS</button>
+      <span>127/172</span>
+      <button id="nextBtn3">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--ques3-->
+  <div class="container" id="page4">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >3. I use words which are familiar to me.  </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn4">← PREVIOUS</button>
+      <span>128/172</span>
+      <button id="nextBtn4">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--ques4-->
+  <div class="container" id="page5">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >4. I reduce the message and use simple expressions. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn5">← PREVIOUS</button>
+      <span>129/172</span>
+      <button id="nextBtn5">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--ques5-->
+  <div class="container" id="page6">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >5. I abandon the execution of a verbal plan and just say some words when I don't know what to say.</p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn6">← PREVIOUS</button>
+      <span>130/172</span>
+      <button id="nextBtn6">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--ques3-->
+  <div class="container" id="page7">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >6. I abandon the execution of a verbal plan and just say some words when I don't know what to say.</p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn7">← PREVIOUS</button>
+      <span>131/172</span>
+      <button id="nextBtn7">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--ques3-->
+  <div class="container" id="page8">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >7. I pay attention to grammar and word order during conversation. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn8">← PREVIOUS</button>
+      <span>132/172</span>
+      <button id="nextBtn8">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--ques3-->
+  <div class="container" id="page9">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >8. I try to emphasize the subject and verb of the sentence. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn9">← PREVIOUS</button>
+      <span>133/172</span>
+      <button id="nextBtn9">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--ques3-->
+  <div class="container" id="page10">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >9. I change my way of saying things according to the context. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn10">← PREVIOUS</button>
+      <span>134/172</span>
+      <button id="nextBtn10">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page11">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >10. I take my time to express what I want to say. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn11">← PREVIOUS</button>
+      <span>135/172</span>
+      <button id="nextBtn11">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page12">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >11. I pay attention to my pronunciation. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn12">← PREVIOUS</button>
+      <span>136/172</span>
+      <button id="nextBtn12">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page13">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >12. I try to speak clearly and loudly to make myself heard. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn13">← PREVIOUS</button>
+      <span>137/172</span>
+      <button id="nextBtn13">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page14">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >13. I pay attention to my rhythm and intonation.</p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn14">← PREVIOUS</button>
+      <span>138/172</span>
+      <button id="nextBtn14">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page15">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >14. I pay attention to the conversation flow. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn15">← PREVIOUS</button>
+      <span>139/172</span>
+      <button id="nextBtn15">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page16">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >15. I try to make eye-contact when I am talking. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn16">← PREVIOUS</button>
+      <span>140/172</span>
+      <button id="nextBtn16">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page17">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >16. I use gestures and facial expressions if I can't communicate how to express myself. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn17">← PREVIOUS</button>
+      <span>141/172</span>
+      <button id="nextBtn17">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page18">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >17. I correct myself when I notice that I have made a mistake. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn18">← PREVIOUS</button>
+      <span>142/172</span>
+      <button id="nextBtn18">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page19">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >18. I notice myself using an expression which fits a rule that I have learned. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn19">← PREVIOUS</button>
+      <span>143/172</span>
+      <button id="nextBtn19">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page20">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >19. While speaking, I pay attention to the listener's reaction to my speech. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn20">← PREVIOUS</button>
+      <span>144/172</span>
+      <button id="nextBtn20">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page21">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >20. I give examples if the listener doesn't understand what I am saying.</p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn21">← PREVIOUS</button>
+      <span>145/172</span>
+      <button id="nextBtn21">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page22">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >21. I repeat what I want to say until the listener understands. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn22">← PREVIOUS</button>
+      <span>146/172</span>
+      <button id="nextBtn22">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page23">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >22. I make comprehension checks to ensure the listener understands what I want to say. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn23">← PREVIOUS</button>
+      <span>147/172</span>
+      <button id="nextBtn23">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page24">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >23. I try to use fillers when I cannot think of what to say. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn24">← PREVIOUS</button>
+      <span>148/172</span>
+      <button id="nextBtn24">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page25">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >24. I leave a message unfinished because of some language difficulty. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn25">← PREVIOUS</button>
+      <span>149/172</span>
+      <button id="nextBtn25">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page26">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >25. I try to give a good impression to the listener. I don't mind taking risks even though I might make mistakes. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn26">← PREVIOUS</button>
+      <span>150/172</span>
+      <button id="nextBtn26">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page27">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >26. I don’t mind taking risks even though I might make mistakes. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn27">← PREVIOUS</button>
+      <span>151/172</span>
+      <button id="nextBtn27">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page28">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >27. I try to enjoy the conversation. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn28">← PREVIOUS</button>
+      <span>152/172</span>
+      <button id="nextBtn28">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page29">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >28. I try to relax when I feel anxious. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn29">← PREVIOUS</button>
+      <span>153/172</span>
+      <button id="nextBtn29">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page30">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >29. I actively encourage myself to express what I want to say. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn30">← PREVIOUS</button>
+      <span>154/172</span>
+      <button id="nextBtn30">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page31">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >30. I try to talk like a native speaker. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn31">← PREVIOUS</button>
+      <span>155/172</span>
+      <button id="nextBtn31">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page32">
+    <div class="navbar">
+        <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+        
+    </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >31. I ask other people to help when I can't communicate well. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn32">← PREVIOUS</button>
+      <span>156/172</span>
+      <button id="nextBtn32">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <div class="container" id="page33">
+    <div class="navbar">
+      <div class="title">Part 9 - Oral Communication Strategy Inventory</div>
+      <div class="dropdown">
+         <img src="/images/dropdown.svg" alt="Dropdown Icon" class="navbar-image">
+          
+          <div class="dropdown-content">
+            <a href="/index.html">Part 1</a>
+            <a href="/index.html?page=12">Part 2</a>
+              <a href="/index.html?page=19">Part 3</a>
+              <a href="/index.html?page=29">Part 4</a>
+              <a href="/publicR/index">Part 5</a>
+              <a href="/Team6/team6">Part 6</a>
+              <a href="/Plan7/plan7">Part 7</a>
+              <a href="/Pssq8/pssq8">Part 8</a>
+              <a href="/Oral9/oral9">Part 9</a>
+              <a href="/Basic1/basic1">Part 10</a>
+          </div>
+      </div>
+  </div>
+  
+    <div class="question">
+        <h2>Oral Communication Strategy Inventory</h2>
+        <p >32. I give up when I can't make myself understood. </p>
+    </div>
+    <div class="options">
+      <button class="option">Never or Almost Never</button>
+      <button class="option">Generally Not True</button>
+      <button class="option">Somewhat True</button>
+      <button class="option">Generally True</button>
+      <button class="option">Always or almost Always</button>
+    </div>
+    <div class="pagination">
+      <button id="prevBtn33">← PREVIOUS</button>
+      <span>157/172</span>
+      <form method="GET" action="/Basic1/basic1"><button id="nextBtn33">NEXT →</button></form>
+  </div>
+  </div>  
+  </div>
+  <!-- Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const pages = document.querySelectorAll('.container');
+    const options = document.querySelectorAll('.option');
+    const prevButtons = document.querySelectorAll('[id^="prevBtn"]');
+    const nextButtons = document.querySelectorAll('[id^="nextBtn"]');
+    let currentPage = 0;
+    let responses = {}; // Store selected answers for each question
+    const userId = '123'; // Replace with actual user ID
+
+    // Function to show the current page
+    const showPage = (index) => {
+        pages.forEach((page, i) => {
+            page.classList.toggle('active', i === index);
+        });
+    };
+
+    // Function to select an option
+    const selectOption = (event) => {
+        const selectedOption = event.target;
+        const currentOptions = pages[currentPage].querySelectorAll('.option');
+
+        // Deselect previously selected options
+        currentOptions.forEach(option => option.classList.remove('selected'));
+
+        // Mark the clicked option as selected
+        selectedOption.classList.add('selected');
+
+        // Store the response for the current question
+        responses[currentPage + 1] = selectedOption.innerText;
+    };
+
+    // Function to handle clicking outside options (deselecting selection)
+    pages.forEach(page => {
+        page.addEventListener('click', (event) => {
+            if (!event.target.classList.contains('option')) {
+                const currentOptions = page.querySelectorAll('.option');
+
+                // Remove selected class from all options
+                currentOptions.forEach(option => option.classList.remove('selected'));
+
+                // Remove response from the object
+                delete responses[currentPage + 1];
+            }
+        });
+    });
+
+    // Function to handle clicking Next
+    const handleNext = async () => {
+        const currentOptions = pages[currentPage].querySelectorAll('.option');
+        const selected = Array.from(currentOptions).find(option => option.classList.contains('selected'));
+        let selectedText = selected ? selected.innerText : null;
+
+        // Don't store deselected questions in the database
+        if (!selectedText) {
+          console.log(`Question ${currentPage + 1} was deselected. No answer stored.`);
+      } else {
+        // Store response even if no option is selected
+        const response = {
+            questionId: currentPage + 1,
+            selectedOption: selectedText, // Can be null
+            userId: userId // Replace with actual user ID
+        };
+
+        try {
+            const res = await fetch('http://localhost:5000/orals/submit-answer', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(response)
+            });
+
+            if (!res.ok) throw new Error('Failed to submit answer.');
+        } catch (error) {
+            console.error('Error submitting answer:', error);
+            return;
+        }
+      }
+
+        // Move to the next question if available
+        if (currentPage < pages.length - 1) {
+            currentPage++;
+            showPage(currentPage);
+        } else {
+
+            try {
+                // Fetch total score and fluency level
+                const res = await fetch(`http://localhost:5000/orals/calculate-score/${userId}`);
+                const result = await res.json();
+
+          
+            } catch (error) {
+                console.error('Error fetching score:', error);
+            }
+        }
+    };
+
+    // Function to handle clicking Previous
+    const handlePrev = () => {
+        if (currentPage > 0) {
+            currentPage--;
+            showPage(currentPage);
+
+            // Highlight previously selected option
+            const selectedText = responses[currentPage + 1];
+            const currentOptions = pages[currentPage].querySelectorAll('.option');
+
+            currentOptions.forEach(option => {
+                option.classList.toggle('selected', option.innerText === selectedText);
+            });
+        }
+    };
+
+    // Add event listeners to options
+    options.forEach(option => {
+        option.addEventListener('click', selectOption);
+    });
+
+    // Add event listeners to navigation buttons
+    nextButtons.forEach(button => {
+        button.addEventListener('click', handleNext);
+    });
+
+    prevButtons.forEach(button => {
+        button.addEventListener('click', handlePrev);
+    });
+
+    // Add keyboard navigation
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+          handlePrev(); // Navigate to the previous page
+      } else if (event.key === 'ArrowRight') {
+          handleNext(); // Navigate to the next page
+      }
+  });
+    // Show the first page initially
+    showPage(currentPage);
+});
+
+
+</script>
+  </body>
+  </html>

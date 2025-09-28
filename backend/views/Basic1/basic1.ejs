@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Succession Planning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none; /* Initially hidden */
+        }
+        
+        .container.active {
+            display: block; /* Show the active container */
+        }
+        
+        .navbar {
+            width: 92%;
+            background-color: #E5E5E5;
+            display: flex;
+            align-items: flex-start;
+            justify-content: left;
+            padding: 10px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-bottom: 30px;
+            margin-left: 20px;
+            border-radius: 5px;
+        }
+        
+        .icon {
+            font-size: 30px;
+            position: absolute;
+            left: -32px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            padding: 5px;
+            color: #008080;
+        }
+        
+        
+        
+        .title {
+            color: #4F709C;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .question h2 {
+            margin-bottom: 15px;
+            color: #000000;
+            letter-spacing: 0px;
+            font-size: 16px;
+        }
+        
+        .question p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #000000;
+            font-weight: 400;
+            text-align: left;
+            margin-left: 100px;
+            margin-right: 50px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .pagination button {
+            background-color: #008080;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .pagination span {
+            font-weight: bold;
+            color: #6481A8;
+            font-size: 12px;
+        }
+        
+        .lines {
+            width: 80%;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+        
+        .Summary {
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+           .lines {
+            width: 80%;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+        
+        .lines input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #333;
+            margin-bottom: 3px;
+            font-size: 14px;
+            display: block;
+            /* padding: 5px; */
+        }
+        
+        .container.active {
+            display: block; /* Show the active container */
+        }
+        
+        .lines input:focus {
+            outline: none;
+            border-bottom: 1px solid #008080;
+        }
+        
+        .button .edit-btn {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background-color: white;
+            color: #333;
+            border: 1px solid #008080;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .button .edit-btn:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .summary{
+          text-align: left;
+          font-weight: 490;
+          margin-bottom: 30px;
+          font-size: 14px;
+          margin-left: 90px;
+          margin-right: 60px;
+        }
+        
+        .Summaryy{
+            text-align: left;
+            font-weight:490;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 12px;
+        }  
+        
+        .question1 p {
+            color: #000000;
+            letter-spacing: 0.2px;
+            font-weight:700
+        }
+        
+        .question1 p {
+            font-size: 15px;
+            margin-bottom: 40px;
+            color: #000000;
+            font-weight: 450;
+            text-align: left;
+          }
+        
+        .navbar-image {
+        height: 10px; /* Adjust the size of the image */
+        width: 40px;  /* You can change it based on the image's aspect ratio */
+        border-radius: 50%;
+        margin-left: 230px;
+        margin-top: 7px;
+        cursor: pointer;
+        }
+        
+        
+        .options-list {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 110px;
+        margin-top: -30px;
+        }
+        
+        .options-list3 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 225px;
+        margin-top: -30px;
+        }
+        
+        .options-list4 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        margin-left: 160px;
+        margin-top: -30px;
+        }
+        
+        
+        .options {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-bottom: 20px;
+        }
+        
+        .options-list p {
+        /* margin: 5px 0; */
+        font-size: 15px;
+        }
+        
+        .option {
+        background-color: #f0f0f0;
+        padding: 15px 20px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        /* box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); */
+        box-shadow: 0px 4px 0px 0px #00000040;
+        }
+        
+        .option:hover {
+        background-color: #e0e0e0;
+        }
+        
+        .question {
+        font-size: 18px;
+        margin-bottom: 20px;
+        }
+        .option.selected {
+        background-color: black;
+        color: white;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            border-radius: 10px;
+            margin-right: 90px;
+            }
+        
+            thead {
+            background-color: #f4f4f4;
+            }
+        
+        th{
+        border: 1px solid #ECECEC;
+        text-align: center;
+        /* padding: 8px; */
+        font-size: 14px;
+        font-weight: 490
+        }
+        
+        td{
+        border: 1px solid;
+        text-align: left;
+        padding: 3px;
+        font-size: 14px;
+        }
+        
+        th {
+        background-color:#ECECEC;
+        color: black;
+        font-weight: 600;
+        }
+        
+        
+        
+        /* tbody tr:hover {
+        background-color: #d3e9ff;
+        } */
+        
+        td:nth-child(1) {
+        width: 20%;
+        text-align: center;
+        }
+        
+        td:nth-child(2) {
+        width: 30%;
+        text-align: center;
+        }
+        
+        td:nth-child(3) {
+        width: 30%;
+        text-align: center;
+        }
+        
+        td:nth-child(4) {
+        width: 30%;
+        text-align: center;
+        }
+        
+        table, th, td {
+        border: 1px solid #ddd;
+        }
+        
+        table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 50px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+      
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+      
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+      
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!--que1-->
+<div class="container active" id="page1">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        <div class="dropdown">
+           <img src="/images/dropdown.svg" alt="Dropdown Icon" class="navbar-image">
+            
+            <div class="dropdown-content">
+              <a href="/index.html">Part 1</a>
+              <a href="/index.html?page=12">Part 2</a>
+            <a href="/index.html?page=19">Part 3</a>
+            <a href="/index.html?page=29">Part 4</a>
+                <a href="/publicR/index">Part 5</a>
+                <a href="/Team6/team6">Part 6</a>
+                <a href="/Plan7/plan7">Part 7</a>
+                <a href="/Pssq8/pssq8">Part 8</a>
+                <a href="/Oral9/oral9">Part 9</a>
+                <a href="/Basic1/basic1">Part 10</a>
+            </div>
+        </div>
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Employee</th>
+                  <th>Rating 1 - 10</th>
+                  <th>Call Resolution</th>
+                  <th>Average Handling Time</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Employee A</td>
+                  <td>8</td>
+                  <td>75%</td>
+                  <td>10 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee B</td>
+                  <td>6</td>
+                  <td>45%</td>
+                  <td>14 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee C</td>
+                  <td>9</td>
+                  <td>88%</td>
+                  <td>8 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee D</td>
+                  <td>4</td>
+                  <td>30%</td>
+                  <td>16 minutes</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >1. Which agent has the lowest call resolution? </p>
+    </div>
+    <div class="options">
+      <button class="option">Agent A</button>
+      <button class="option">Agent B</button>
+      <button class="option">Agent C</button>
+      <button class="option">Agent D</button>
+      
+    </div>
+    <div class="pagination">
+        <a href="/Oral9/oral9#page33">
+            <button id="prevBtn1">← PREVIOUS</button>
+          </a> 
+          
+      <span>158/172</span>
+      <button id="nextBtn1">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que2-->
+  <div class="container" id="page2">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Employee</th>
+                  <th>Rating 1 - 10</th>
+                  <th>Call Resolution</th>
+                  <th>Average Handling Time</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Employee A</td>
+                  <td>8</td>
+                  <td>75%</td>
+                  <td>10 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee B</td>
+                  <td>6</td>
+                  <td>45%</td>
+                  <td>14 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee C</td>
+                  <td>9</td>
+                  <td>88%</td>
+                  <td>8 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee D</td>
+                  <td>4</td>
+                  <td>30%</td>
+                  <td>16 minutes</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >2. When a new employee joined, their rating was 3 points lower than the highest score. What was the rating of the new employee compared to the highest score? </p>
+    </div>
+    <div class="options">
+      <button class="option">6</button>
+      <button class="option">7</button>
+      <button class="option">8</button>
+      <button class="option">9</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn2">← PREVIOUS</button>
+      <span>159/172</span>
+      <button id="nextBtn2">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que1-->
+  <div class="container" id="page3">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Employee</th>
+                  <th>Rating 1 - 10</th>
+                  <th>Call Resolution</th>
+                  <th>Average Handling Time</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Employee A</td>
+                  <td>8</td>
+                  <td>75%</td>
+                  <td>10 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee B</td>
+                  <td>6</td>
+                  <td>45%</td>
+                  <td>14 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee C</td>
+                  <td>9</td>
+                  <td>88%</td>
+                  <td>8 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee D</td>
+                  <td>4</td>
+                  <td>30%</td>
+                  <td>16 minutes</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >3. Find the Average call resolution percentage across the 4 agents. </p>
+    </div>
+    <div class="options">
+      <button class="option">50%</button>
+      <button class="option">55%</button>
+      <button class="option">59.5%</button>
+      <button class="option">62.5%</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn3">← PREVIOUS</button>
+      <span>160/172</span>
+      <button id="nextBtn3">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que1-->
+  <div class="container" id="page4">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Employee</th>
+                  <th>Rating 1 - 10</th>
+                  <th>Call Resolution</th>
+                  <th>Average Handling Time</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Employee A</td>
+                  <td>8</td>
+                  <td>75%</td>
+                  <td>10 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee B</td>
+                  <td>6</td>
+                  <td>45%</td>
+                  <td>14 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee C</td>
+                  <td>9</td>
+                  <td>88%</td>
+                  <td>8 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee D</td>
+                  <td>4</td>
+                  <td>30%</td>
+                  <td>16 minutes</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >4. If agent C's average handling time goes up by 5 percent, what would be their new average call handling time after a 5% increase?  </p>
+    </div>
+    <div class="options">
+      <button class="option">7.6</button>
+      <button class="option">7.8</button>
+      <button class="option">8.2</button>
+      <button class="option">8.4</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn4">← PREVIOUS</button>
+      <span>161/172</span>
+      <button id="nextBtn4">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que1-->
+  <div class="container" id="page5">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Employee</th>
+                  <th>Rating 1 - 10</th>
+                  <th>Call Resolution</th>
+                  <th>Average Handling Time</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Employee A</td>
+                  <td>8</td>
+                  <td>75%</td>
+                  <td>10 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee B</td>
+                  <td>6</td>
+                  <td>45%</td>
+                  <td>14 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee C</td>
+                  <td>9</td>
+                  <td>88%</td>
+                  <td>8 minutes</td>
+              </tr>
+              <tr>
+                  <td>Employee D</td>
+                  <td>4</td>
+                  <td>30%</td>
+                  <td>16 minutes</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >5. What is the total sales for the first five months? </p>
+    </div>
+    <div class="options">
+      <button class="option">570000</button>
+      <button class="option">590000</button>
+      <button class="option">610000</button>
+      <button class="option">630000</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn5">← PREVIOUS</button>
+      <span>162/172</span>
+      <button id="nextBtn5">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que6-->
+  <div class="container" id="page6">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <tr>
+              <th>Month</th>
+              <th>Sales (in $)</th>
+          </tr>
+          <tr>
+              <td>January</td>
+              <td>120 thousand</td>
+          </tr>
+          <tr>
+              <td>February</td>
+              <td>95 thousand</td>
+          </tr>
+          <tr>
+              <td>March</td>
+              <td>150 thousand</td>
+          </tr>
+          <tr>
+              <td>April</td>
+              <td>110 thousand</td>
+          </tr>
+          <tr>
+              <td>May</td>
+              <td>135 thousand</td>
+          </tr>
+      </table>
+  </div>
+  
+  <div class="question">
+  <p>6. What is the average sales per month for the given period?</p>
+  </div>
+  
+    <div class="options">
+      <button class="option">116000</button>
+      <button class="option">120000</button>
+      <button class="option">124000</button>
+      <button class="option">128000</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn6">← PREVIOUS</button>
+      <span>163/172</span>
+      <button id="nextBtn6">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que6-->
+  <div class="container" id="page7">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <tr>
+              <th>Month</th>
+              <th>Sales (in $)</th>
+          </tr>
+          <tr>
+              <td>January</td>
+              <td>120 thousand</td>
+          </tr>
+          <tr>
+              <td>February</td>
+              <td>95 thousand</td>
+          </tr>
+          <tr>
+              <td>March</td>
+              <td>150 thousand</td>
+          </tr>
+          <tr>
+              <td>April</td>
+              <td>110 thousand</td>
+          </tr>
+          <tr>
+              <td>May</td>
+              <td>135 thousand</td>
+          </tr>
+      </table>
+  </div>
+  
+  <div class="question">
+  <p>7. Calculate the percentage increase in sales from February to March.</p>
+  </div>
+  
+    <div class="options">
+      <button class="option">54</button>
+      <button class="option">56</button>
+      <button class="option">58</button>
+      <button class="option">60</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn7">← PREVIOUS</button>
+      <span>164/172</span>
+      <button id="nextBtn7">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que6-->
+  <div class="container" id="page8">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <tr>
+              <th>Month</th>
+              <th>Sales (in $)</th>
+          </tr>
+          <tr>
+              <td>January</td>
+              <td>120 thousand</td>
+          </tr>
+          <tr>
+              <td>February</td>
+              <td>95 thousand</td>
+          </tr>
+          <tr>
+              <td>March</td>
+              <td>150 thousand</td>
+          </tr>
+          <tr>
+              <td>April</td>
+              <td>110 thousand</td>
+          </tr>
+          <tr>
+              <td>May</td>
+              <td>135 thousand</td>
+          </tr>
+      </table>
+  </div>
+  
+  <div class="question">
+  <p>8. Identify the month with the highest sales and the month with the lowest sales.</p>
+  </div>
+  
+    <div class="options">
+      <button class="option">January & February</button>
+      <button class="option">March & April</button>
+      <button class="option">April & May</button>
+      <button class="option">March & February</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn8">← PREVIOUS</button>
+      <span>165/172</span>
+      <button id="nextBtn8">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que6-->
+  <div class="container" id="page9">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <tr>
+              <th>Month</th>
+              <th>Sales (in $)</th>
+          </tr>
+          <tr>
+              <td>January</td>
+              <td>120 thousand</td>
+          </tr>
+          <tr>
+              <td>February</td>
+              <td>95 thousand</td>
+          </tr>
+          <tr>
+              <td>March</td>
+              <td>150 thousand</td>
+          </tr>
+          <tr>
+              <td>April</td>
+              <td>110 thousand</td>
+          </tr>
+          <tr>
+              <td>May</td>
+              <td>135 thousand</td>
+          </tr>
+      </table>
+  </div>
+  
+  <div class="question">
+  <p>9. Compare the total sales in April and May. How much higher or lower are the sales in May compared to April?</p>
+  </div>
+  
+    <div class="options">
+      <button class="option">20000</button>
+      <button class="option">25000</button>
+      <button class="option">30000</button>
+      <button class="option">35000</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn9">← PREVIOUS</button>
+      <span>166/172</span>
+      <button id="nextBtn9">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que6-->
+  <div class="container" id="page10">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <tr>
+              <th>Month</th>
+              <th>Sales (in $)</th>
+          </tr>
+          <tr>
+              <td>January</td>
+              <td>120 thousand</td>
+          </tr>
+          <tr>
+              <td>February</td>
+              <td>95 thousand</td>
+          </tr>
+          <tr>
+              <td>March</td>
+              <td>150 thousand</td>
+          </tr>
+          <tr>
+              <td>April</td>
+              <td>110 thousand</td>
+          </tr>
+          <tr>
+              <td>May</td>
+              <td>135 thousand</td>
+          </tr>
+      </table>
+  </div>
+  
+  <div class="question">
+  <p>10. If the trip with an arrival time of 08:00 AM and a departure time of 12:00 PM included an unexpected delay of 45 minutes, At what time did the trip actually depart?</p>
+  </div>
+  
+    <div class="options">
+      <button class="option">1145</button>
+      <button class="option">1200</button>
+      <button class="option">1245</button>
+      <button class="option">1300</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn10">← PREVIOUS</button>
+      <span>167/172</span>
+      <button id="nextBtn10">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que11-->
+  <div class="container" id="page11">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Arrival Time</th>
+                  <th>Departure Time</th>
+                  <th>Stops in between</th>
+                  <th>Cost per Person</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>08:00 AM</td>
+                  <td>12:00 PM</td>
+                  <td>3</td>
+                  <td>$50</td>
+              </tr>
+              <tr>
+                  <td>09:30 AM</td>
+                  <td>02:00 PM</td>
+                  <td>2</td>
+                  <td>$65</td>
+              </tr>
+              <tr>
+                  <td>10:45 AM</td>
+                  <td>03:30 PM</td>
+                  <td>4</td>
+                  <td>$40</td>
+              </tr>
+              <tr>
+                  <td>11:15 AM</td>
+                  <td>05:00 PM</td>
+                  <td>5</td>
+                  <td>$55</td>
+              </tr>
+              <tr>
+                  <td>12:30 AM</td>
+                  <td>06:30 PM</td>
+                  <td>3</td>
+                  <td>$70</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >11. If the cost per person for the trip with an arrival time of 09:30 AM and a departure time of 02:00 PM increased by 15%, What would be the new cost per person?  </p>
+    </div>
+    <div class="options">
+      <button class="option">70.25</button>
+      <button class="option">72.50</button>
+      <button class="option">74.75</button>
+      <button class="option">77.00</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn11">← PREVIOUS</button>
+      <span>168/172</span>
+      <button id="nextBtn11">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que11-->
+  <div class="container" id="page12">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Arrival Time</th>
+                  <th>Departure Time</th>
+                  <th>Stops in between</th>
+                  <th>Cost per Person</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>08:00 AM</td>
+                  <td>12:00 PM</td>
+                  <td>3</td>
+                  <td>$50</td>
+              </tr>
+              <tr>
+                  <td>09:30 AM</td>
+                  <td>02:00 PM</td>
+                  <td>2</td>
+                  <td>$65</td>
+              </tr>
+              <tr>
+                  <td>10:45 AM</td>
+                  <td>03:30 PM</td>
+                  <td>4</td>
+                  <td>$40</td>
+              </tr>
+              <tr>
+                  <td>11:15 AM</td>
+                  <td>05:00 PM</td>
+                  <td>5</td>
+                  <td>$55</td>
+              </tr>
+              <tr>
+                  <td>12:30 AM</td>
+                  <td>06:30 PM</td>
+                  <td>3</td>
+                  <td>$70</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >12. Compare the average number of stops for trips that have an arrival time before 11:00 AM to those that have an arrival time after 11:00 AM. Which set of trips has a higher average number of stops?  </p>
+    </div>
+    <div class="options">
+      <button class="option">Trips after 11:00 AM</button>
+      <button class="option">Trips before 11:00 AM</button>
+      
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn12">← PREVIOUS</button>
+      <span>169/172</span>
+      <button id="nextBtn12">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que11-->
+  <div class="container" id="page13">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Arrival Time</th>
+                  <th>Departure Time</th>
+                  <th>Stops in between</th>
+                  <th>Cost per Person</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>08:00 AM</td>
+                  <td>12:00 PM</td>
+                  <td>3</td>
+                  <td>$50</td>
+              </tr>
+              <tr>
+                  <td>09:30 AM</td>
+                  <td>02:00 PM</td>
+                  <td>2</td>
+                  <td>$65</td>
+              </tr>
+              <tr>
+                  <td>10:45 AM</td>
+                  <td>03:30 PM</td>
+                  <td>4</td>
+                  <td>$40</td>
+              </tr>
+              <tr>
+                  <td>11:15 AM</td>
+                  <td>05:00 PM</td>
+                  <td>5</td>
+                  <td>$55</td>
+              </tr>
+              <tr>
+                  <td>12:30 AM</td>
+                  <td>06:30 PM</td>
+                  <td>3</td>
+                  <td>$70</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >13. If the total revenue generated from a trip with an arrival time of 10:45 AM and a departure time of 03:30 PM was $1750, What was the average cost per person for this trip?</p>
+    </div>
+    <div class="options">
+      <button class="option">300</button>
+      <button class="option">325</button>
+      <button class="option">350</button>
+      <button class="option">375</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn13">← PREVIOUS</button>
+      <span>170/172</span>
+      <button id="nextBtn13">NEXT →</button>
+  </div>
+  </div>  
+  </div>
+  <!--que11-->
+  <div class="container" id="page14">
+    <div class="navbar">
+        <div class="title">Part 10 - Basic Numeracy Test</div>
+        <div class="dropdown">
+           <img src="/images/dropdown.svg" alt="Dropdown Icon" class="navbar-image">
+            
+            <div class="dropdown-content">
+              <a href="/index.html">Part 1</a>
+              <a href="/index.html?page=12">Part 2</a>
+            <a href="/index.html?page=19">Part 3</a>
+            <a href="/index.html?page=29">Part 4</a>
+                <a href="/publicR/index">Part 5</a>
+                <a href="/Team6/team6">Part 6</a>
+                <a href="/Plan7/plan7">Part 7</a>
+                <a href="/Pssq8/pssq8">Part 8</a>
+                <a href="/Oral9/oral9">Part 9</a>
+                <a href="/Basic1/basic1">Part 10</a>
+            </div>
+        </div>
+    </div>
+    <div class="table-container">
+      <table>
+          <thead>
+              <tr>
+                  <th>Arrival Time</th>
+                  <th>Departure Time</th>
+                  <th>Stops in between</th>
+                  <th>Cost per Person</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>08:00 AM</td>
+                  <td>12:00 PM</td>
+                  <td>3</td>
+                  <td>$50</td>
+              </tr>
+              <tr>
+                  <td>09:30 AM</td>
+                  <td>02:00 PM</td>
+                  <td>2</td>
+                  <td>$65</td>
+              </tr>
+              <tr>
+                  <td>10:45 AM</td>
+                  <td>03:30 PM</td>
+                  <td>4</td>
+                  <td>$40</td>
+              </tr>
+              <tr>
+                  <td>11:15 AM</td>
+                  <td>05:00 PM</td>
+                  <td>5</td>
+                  <td>$55</td>
+              </tr>
+              <tr>
+                  <td>12:30 AM</td>
+                  <td>06:30 PM</td>
+                  <td>3</td>
+                  <td>$70</td>
+              </tr>
+          </tbody>
+      </table>
+      
+  </div>
+  
+    <div class="question">
+     
+        <p >14. The trip with an arrival time of 12:30 PM and a departure time of 06:30 PM experienced an unexpected delay of 30 minutes at one of the stops. What was the total duration of the trip after considering this delay?   </p>
+    </div>
+    <div class="options">
+      <button class="option">6 hours 40 mins</button>
+      <button class="option">7 hours 00 mins</button>
+      <button class="option">6 hours 30 mins</button>
+      <button class="option">12 hours 40 mins</button>
+      
+    </div>
+    <div class="pagination">
+      <button id="prevBtn14">← PREVIOUS</button>
+      <span>171/172</span>
+   <form method="GET" action="/Result/result"><button id="nextBtn14">NEXT →</button></form>
+  </div>
+  </div>  
+  </div>
+
+  
+  <!-- Script -->
+  <script >
+    // Add event listeners for keyboard navigation (Left Arrow for Previous, Right Arrow for Next)
+document.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {  // Left arrow key for previous
+      const prevBtn = document.getElementById(`prevBtn${currentQuestion}`);
+      if (prevBtn) {
+        prevBtn.click();
+      }
+    } else if (event.key === "ArrowRight") {  // Right arrow key for next
+      const nextBtn = document.getElementById(`nextBtn${currentQuestion}`);
+      if (nextBtn) {
+        nextBtn.click();
+      }
+    }
+  });
+    const userId = "user123"; // Replace with actual user ID logic
+  let currentQuestion = 1;
+  
+  const options = document.querySelectorAll(".option");
+  const nextBtns = document.querySelectorAll('[id^="nextBtn"]');
+  const prevBtns = document.querySelectorAll('[id^="prevBtn"]');
+  
+  const submitAnswer = async (questionId, selectedOption) => {
+    const data = { userId, questionId, selectedOption };
+  
+    try {
+      const response = await fetch("http://localhost:5000/basics/submit-answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+  
+      const result = await response.json();
+      if (result.success) {
+        console.log(
+          `Answer for question ${questionId} submitted. Correct: ${result.isCorrect}, Score: ${result.score}`
+        );
+      } else {
+        console.error(`Failed to submit answer: ${result.message}`);
+      }
+    } catch (error) {
+      console.error("Error submitting answer:", error);
+    }
+  };
+  
+  options.forEach((option) => {
+    option.addEventListener("click", () => {
+      // Remove 'selected' class from all options in the current page
+      options.forEach((opt) => opt.classList.remove("selected"));
+      // Add 'selected' class to clicked option
+      option.classList.add("selected");
+    });
+  });
+  //Need to check from
+  nextBtns.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const selectedOption = document.querySelector(".option.selected");
+      if (selectedOption) {
+        // Submit answer only if an option is selected
+        const selectedValue = selectedOption.textContent.trim();
+        await submitAnswer(currentQuestion, selectedValue);
+      } else {
+        console.log(`Question ${currentQuestion} skipped. No answer submitted.`);
+      }
+  
+      // Navigate to the next page
+      document.getElementById(`page${currentQuestion}`).classList.remove("active");
+      currentQuestion++;
+      document.getElementById(`page${currentQuestion}`).classList.add("active");
+    });
+  });
+  
+  prevBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // Navigate to the previous page
+      document.getElementById(`page${currentQuestion}`).classList.remove("active");
+      currentQuestion--;
+      document.getElementById(`page${currentQuestion}`).classList.add("active");
+    });
+  });
+  
+  //Important Logic1
+  document.addEventListener("DOMContentLoaded", () => {
+    const options = document.querySelectorAll(".option");
+    const questionContainer = document.querySelector(".question-container"); // Adjust if needed
+    let selectedOption = null;
+  
+    // Function to deselect option
+    function deselectOption() {
+        if (selectedOption) {
+            selectedOption.classList.remove("selected");
+            selectedOption = null;
+        }
+    }
+  
+    // Event listener for option selection
+    options.forEach(option => {
+        option.addEventListener("click", (event) => {
+            event.stopPropagation(); // Prevents click from bubbling up
+            deselectOption();
+            option.classList.add("selected");
+            selectedOption = option;
+        });
+    });
+  
+    // Event listener for clicking outside options
+    document.addEventListener("click", (event) => {
+        if (!event.target.classList.contains("option")) {
+            deselectOption();
+        }
+    });
+  
+    // Prevent deselection when clicking inside the question container
+    questionContainer.addEventListener("click", (event) => {
+        event.stopPropagation();
+    });
+  });
+  // Important logic
+  
+  app.post("/submit-answer", async (req, res) => {
+    const { userId, questionId, selectedOption } = req.body;
+  
+    // If no option is selected, return an error response
+    if (!selectedOption || selectedOption.trim() === "") {
+      return res.status(400).json({
+        success: false,
+        message: "No option selected. Please choose an answer before proceeding.",
+      });
+    }
+  
+    // Validate selected option against correct answers
+    const correctOption = correctAnswers.find((q) => q.questionId === questionId)?.correctOption;
+    const isCorrect = correctOption === selectedOption;
+    const score = isCorrect ? 1 : 0; // Assign score based on correctness
+  
+    // Save the user's answer in the database
+    const reading = new Reading({ userId, questionId, selectedOption, isCorrect, score });
+    try {
+      await reading.save();
+      res.status(201).json({
+        success: true,
+        message: "Answer submitted successfully",
+        isCorrect,
+        score,
+      });
+    } catch (err) {
+      res.status(500).json({
+        success: false,
+        message: "Failed to save answer",
+        error: err,
+      });
+    }
+  });
+  
+  </script>
+      
+  </body>
+  </html>
