@@ -1,0 +1,388 @@
+:root {
+  --brand-teal: #008080;
+  --brand-teal-dark: #005f56;
+  --brand-navy: #213555;
+  --brand-navy-light: #4f709c;
+  --brand-navy-lighter: #6481a8;
+  --brand-surface: #e5e5e5;
+  --brand-bg: #f4f4f4;
+  --brand-teal-tint: #e3f1f1;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--brand-bg);
+  padding: 24px 12px;
+}
+
+.container {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  display: none;
+}
+
+.container.active {
+  display: block;
+}
+
+.navbar {
+  width: 100%;
+  background-color: var(--brand-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--brand-teal);
+}
+
+.timer {
+  padding: 6px 17px;
+  border-radius: 5px;
+  font-size: 1em;
+  color: #333333;
+  border: 6px solid var(--brand-navy-light);
+}
+
+.title {
+  color: var(--brand-navy);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.question h2 {
+  margin-bottom: 15px;
+  color: var(--brand-navy);
+  font-size: 17px;
+}
+
+.question p {
+  font-size: 17px;
+  margin: 0 auto 24px;
+  max-width: 480px;
+  color: var(--brand-navy);
+  font-weight: 600;
+  text-align: left;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  background-color: var(--brand-teal);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.pagination button:hover {
+  background-color: var(--brand-teal-dark);
+}
+
+.pagination span {
+  font-weight: 700;
+  color: var(--brand-navy-light);
+  font-size: 13px;
+}
+
+.lines {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 20px;
+}
+
+.Summary,
+.summary,
+.Summaryy {
+  text-align: left;
+  font-weight: 490;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--brand-navy);
+}
+
+.Summaryy {
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+}
+
+.lines input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #333;
+  margin-bottom: 8px;
+  font-size: 14px;
+  display: block;
+  padding: 4px 2px;
+}
+
+.lines input:focus {
+  outline: none;
+  border-bottom: 1px solid var(--brand-teal);
+}
+
+.edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: white;
+  color: var(--brand-navy);
+  border: 1px solid var(--brand-teal);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background-color: var(--brand-bg);
+}
+
+.question1 p {
+  font-size: 15px;
+  margin-bottom: 24px;
+  color: var(--brand-navy);
+  font-weight: 450;
+  text-align: left;
+}
+
+.navbar-image {
+  height: 22px;
+  width: 22px;
+  border-radius: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.options-list,
+.options-list3,
+.options-list4 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 20px;
+  text-align: left;
+}
+
+.options-list p {
+  font-size: 15px;
+  margin: 4px 0;
+  color: var(--brand-navy);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.option {
+  background-color: var(--brand-surface);
+  color: var(--brand-navy);
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 2px solid var(--brand-surface);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  position: relative;
+}
+
+.option:hover {
+  border-color: var(--brand-navy-lighter);
+  background-color: white;
+}
+
+.option.selected {
+  background-color: var(--brand-teal-tint);
+  border-color: var(--brand-teal);
+  color: var(--brand-navy);
+  padding-right: 34px;
+}
+
+.option.selected::after {
+  content: "\2713";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--brand-teal);
+  font-weight: 700;
+}
+
+.question {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0 0 20px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: var(--brand-navy);
+}
+
+th {
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 10px;
+  text-align: center;
+  min-width: 90px;
+}
+
+td {
+  border-bottom: 1px solid #ececec;
+  padding: 8px 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--brand-bg);
+}
+
+tbody tr:hover {
+  background-color: var(--brand-teal-tint);
+}
+
+/* Dropdown: click-toggle (via .open, added by legacy-nav.js) is the accessible
+   baseline; :hover is kept as a harmless progressive enhancement for mouse users. */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  background-color: white;
+  min-width: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 20;
+}
+
+.dropdown.open .dropdown-content,
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content a {
+  color: var(--brand-navy);
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+}
+
+.dropdown-content a:hover,
+.dropdown-content a:focus-visible {
+  background-color: var(--brand-bg);
+}
+
+/* Progress bar, injected by legacy-nav.js */
+.legacy-progress-wrap {
+  width: 100%;
+  margin: 0 0 18px;
+}
+
+.legacy-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--brand-navy-light);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.legacy-progress-track {
+  height: 8px;
+  width: 100%;
+  background-color: var(--brand-surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.legacy-progress-fill {
+  height: 100%;
+  background-color: var(--brand-teal);
+  border-radius: 999px;
+  transition: width 0.3s ease-out;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

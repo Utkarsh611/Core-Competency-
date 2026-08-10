@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f9f9f9;
+    }
+
+    .continue-btn:hover {
+      background-color: #005f56;
+    }
+
+    .continue-btn:focus-visible {
+      outline: 3px solid #213555;
+      outline-offset: 4px;
+    }
+
+.continue-btn {
+  display: block;
+  background-color: #008080;
+  color: #ffffff;
+  border: 5px solid white;
+  border-radius: 50px;
+  width: 200px;
+  height: 80px;
+  cursor: pointer;
+  font-size: 1.4em;
+  margin: 24px auto 0;
+}
+
+    .instructions-box {
+      width: min(90vw, 700px);
+      max-width: 700px;
+      min-height: 320px;
+      height: auto;
+      padding: 32px 28px;
+      text-align: left;
+      font-size: 20px;
+      margin: 20px auto;
+      border: 3px solid grey;
+      border-radius: 50px;
+    }
+
+  .instructions-box h2 {
+      color: black;
+      margin-left: 20px;
+      text-align: center;
+  }
+
+  .instructions-box ol {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      line-height: 1.5;
+      padding-left: 24px;
+  }
+  </style>
+</head>
+<body>
+  <div class="instructions-box">
+    <h2>Instructions</h2>
+    <ol>
+      <li>The test has 10 parts covering written, reading, teamwork, planning, problem-solving, oral communication, and numeracy skills.</li>
+      <li>Answer every part in order — your progress within a part is saved as you click Next, but you can't skip ahead to a later part.</li>
+      <li>Follow the specific requirements mentioned for each part, and make sure your responses are clear and thorough.</li>
+      <li>Once you finish the final part, you'll see your results immediately — there's no separate submit step.</li>
+    </ol>
+
+    <a href="index.html"><button class="continue-btn">Continue</button></a>
+  </div>
+</body>
+</html>

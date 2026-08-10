@@ -1,0 +1,16 @@
+module.exports.correctAnswers = [
+    { questionId: 1, correctOption: "Agent C" },
+         { questionId: 2, correctOption: "6" },
+         { questionId: 3, correctOption: "59.5%" },
+         { questionId: 4, correctOption: "8.4" },
+         { questionId: 5, correctOption: "61000" },
+         { questionId:6,  correctOption: "122000" },
+         { questionId: 7, correctOption: "58" },
+         { questionId: 8, correctOption: "March & February" },
+         { questionId: 9, correctOption: "25000" },
+         { questionId: 10, correctOption: "1245" },
+         { questionId: 11, correctOption: "77.75" },
+         { questionId: 12, correctOption: "Trips after 11:00 AM" },
+         { questionId: 13, correctOption: "350" },
+         { questionId: 14, correctOption: "6 hours 30 mins" },
+    ]

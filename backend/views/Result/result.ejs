@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Custom List</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #111827;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        h2 {
+            color: #6b7280;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        .action-buttons img {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+        .filters-btn, .download-btn{
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            color: #ffffff;
+        }
+        .share {
+        display: flex;
+        align-items: center; /* Vertically centers content */
+        justify-content: center; /* Horizontally centers content */
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        color: #111111;
+        gap: 8px; /* Adds spacing between the icon and the text */
+        background-color: #ffffff; /* Optional: Set a background color */
+        border: 1px solid #d1d5db; /* Optional: Add a border for a cleaner look */
+        }
+
+        .Delete, .Filter {
+            display: flex;
+            align-items: center; /* Vertically centers content */
+            justify-content: center;
+            padding: 8px 16px;
+            border: none; 
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            color: #111111;
+            background-color: #ffffff;
+            gap: 8px;   
+        }
+        .filters-btn {
+            background-color: #3b82f6;
+        }
+        .download-btn {
+            background-color: #008080;
+        }
+        .share {
+            background-color: hsl(0, 100%, 100%);
+            
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background-color: #f3f4f6;
+            font-weight: bold;
+            color: #374151;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .progress-bar {
+            width: 100%;
+            background-color: #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 10px;
+            background-color: #4F709C;
+        }
+        .attribution {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        .progress-value {
+            font-size: 12px;
+            color: #374151;
+            white-space: nowrap;
+        }
+        .progress-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .arrow img {
+        width: 16px; /* Adjust size as needed */
+        height: 16px;
+        gap: 8px;
+    }
+
+        .download-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .loading-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid #e5e7eb;
+            border-top-color: #008080;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .download-btn:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #005f56;
+            outline-offset: 2px;
+        }
+
+
+ /*   td:nth-child(2) { /* Yeh "Total Score" column ko hide karega 
+    display: none;
+}
+/*th:nth-child(2) { /* Header bhi hide hoga 
+    display: none;
+}*/
+
+        
+    </style>
+</head>
+<body>
+    <div class="container" id="content">
+        <h1>Skills Custom List</h1>
+        <h2>Your Skill Assessment Overview</h2>
+        <p class="loading-status" id="loading-status"><span class="spinner"></span>Loading your results…</p>
+        <div class="action-buttons">
+           <!-- <button class="Delete"><img src="/images/Delete (3).png" alt="Delete Icon" title="Delete">Delete</button>
+            <button class="Filter"><img src="/images/filter.png" alt="filter Icon" title="Filter"> Filters</button>
+            <button class="share"><img src="/images/share.png" alt="share Icon" title="share">   Share</button>-->
+            <div class="action-buttons"><button class="download-btn" id="download-btn" onclick="downloadPDF()" disabled>Download</button>
+
+            </div>
+            </div>
+        <table>
+            <thead>
+                <tr>
+                    <th class="arrow">Skill Covered<img src="/images/arrow-down.png" alt="Arrow Down"></th>
+                    <!--<th class="arrow">Detailed Status<img src="/images/arrow-down.png" alt="Arrow Down"></th>-->
+                    <th class="arrow">Total Score<img src="/images/arrow-down.png" alt="Arrow Down"></th>
+                    <!--<th class="arrow">Performance<img src="/images/arrow-down.png" alt="Arrow Down"></th>-->
+                    <th class="arrow">Suitable Jobs<img src="/images/arrow-down.png" alt="Arrow Down"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Writing Questions</td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">100%</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                    <!--<td>Very Good</td>-->
+                    <td></td>
+                </tr>
+                <tr>
+                    <td> Learning</td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">50%</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                    
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Digital Engagement</td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">50%</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                    
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Initiative and Innovation</td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">50%</span> 
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                   
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Reading </td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">100%</span> 
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Teamwork Survey</td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">100%</span> 
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Succession Planning Organization </td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">100%</span> 
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                    
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Problem- Solving Style Questionnaire</td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">100%</span> 
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                    
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Oral Communication Strategy Inventory</td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">100%</span> 
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                    
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Basic Numeracy Test</td>
+                    <!--<td>
+                        <div class="progress-bar-container">
+                        <span class="progress-value">100%</span> 
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        </div>
+                    </td>-->
+                    <td></td>
+                    
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+        
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const skillApis = {
+                "Writing Questions": "http://localhost:5000/api/answers/writing-total",
+                "Learning": "http://localhost:5000/api/answers/learning-total",
+                "Digital Engagement": "http://localhost:5000/api/answers/digital-total",
+                "Initiative and Innovation": "http://localhost:5000/api/answers/initiative-total",
+                "Reading": "http://localhost:5000/readings/total-score/user123",
+                "Teamwork Survey": "http://localhost:5000/teams/total-score/123",
+                "Succession Planning Organization": "http://localhost:5000/plans/user-total-score/user123",
+                "Problem- Solving Style Questionnaire": "http://localhost:5000/pssqs/total-score/123",
+                "Oral Communication Strategy Inventory": "http://localhost:5000/orals/total-oral/123",
+                "Basic Numeracy Test": "http://localhost:5000/basics/total-score/user123"
+            };
+        
+            let rows = Array.from(document.querySelectorAll("tbody tr")); // NodeList ko array me convert kiya
+            let features = [];
+        
+            // Fetch scores and update the table
+            for (let row of rows) {
+                let skillName = row.cells[0].innerText.trim();
+                let totalScoreCell = row.cells[1];
+        
+                if (skillApis[skillName]) {
+                    try {
+                        let response = await fetch(skillApis[skillName]);
+                        let newScore = await response.text();
+                        totalScoreCell.innerText = newScore; // Update the table
+        
+                        features.push({ score: parseFloat(newScore) || 0, row: row }); // Store row along with score
+                    } catch (error) {
+                        console.error(`Error fetching score for ${skillName}:`, error);
+                        features.push({ score: 0, row: row }); // Default to 0 in case of an error
+                    }
+                } else {
+                    let existingScore = parseFloat(totalScoreCell.innerText) || 0;
+                    features.push({ score: existingScore, row: row }); // Store existing score
+                }
+            }
+        
+            // **Sort rows based on scores in descending order**
+            features.sort((a, b) => b.score - a.score);
+        
+            // **Rearrange the table rows based on sorted order**
+            let tbody = document.querySelector("tbody");
+            tbody.innerHTML = ""; // Clear existing rows
+            features.forEach(item => tbody.appendChild(item.row)); // Append sorted rows back
+        
+            try {
+                const response = await fetch("http://127.0.0.1:8001/predict/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ features: features.map(f => f.score) }) // Send only scores for prediction
+                });
+        
+                if (!response.ok) throw new Error("Failed to fetch data");
+        
+                const data = await response.json();
+                const topJobs = data.top_class_names;
+        
+                // **Update Suitable Jobs Column**
+                features.forEach((item, index) => {
+                    let suitableJobsCell = item.row.cells[2];
+                    suitableJobsCell.textContent = topJobs[index] || "N/A";
+                });
+        
+            } catch (error) {
+                console.error("Error fetching job predictions:", error);
+            }
+
+            document.getElementById("loading-status").style.display = "none";
+            document.getElementById("download-btn").disabled = false;
+        });
+        function downloadPDF() {
+            const content = document.getElementById("content");
+            html2pdf().from(content).save("Skills_Custom_List.pdf");
+        }
+
+    </script>        
+</body>
+</html>

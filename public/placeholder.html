@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Succession Planning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .navbar {
+            width: 93%;
+            background-color: #E5E5E5;
+            display: flex;
+            align-items: flex-start;
+            justify-content: left;
+            padding: 10px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-bottom: 30px;
+            margin-left: 20px;
+            border-radius: 5px;
+        }
+
+        .title {
+            color: #4F709C;
+            font-weight: 600;
+        }
+
+        .question p {
+            font-size: 13px;
+            margin-bottom: 20px;
+            color: #000000;
+            font-weight: 600;
+            text-align: center;
+            margin-left: 20px;
+        }
+
+        .lines {
+            width: 80%;
+            margin: 0 auto;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lines input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+            padding: 5px;
+            outline: none;
+        }
+
+        .lines input:focus {
+            border-bottom: 2px solid #4F709C;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            background-color: #008080;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        .pagination span {
+            font-weight: bold;
+            color: #6481A8;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div class="title">Part 3 - Learning Questions</div>
+        </div>
+
+        <div class="question">
+            <p>Problem Scenario 1: Need to Improve Project Management Skills Learning Resources</p>
+        </div>
+
+        <div class="lines" id="lines">
+            <!-- 6 Initial Input Fields -->
+            <input type="text" placeholder="Type here and press Enter...">
+            <input type="text" placeholder="Type here and press Enter...">
+            <input type="text" placeholder="Type here and press Enter...">
+            <input type="text" placeholder="Type here and press Enter...">
+            <input type="text" placeholder="Type here and press Enter...">
+            <input type="text" placeholder="Type here and press Enter...">
+        </div>
+
+        <div class="pagination">
+            <button id="prevBtn">← PREVIOUS</button>
+            <span>2/7</span>
+            <button id="nextBtn">NEXT →</button>
+        </div>
+    </div>
+
+    <script>
+        const linesContainer = document.getElementById('lines');
+        const MAX_LINES = 10;
+
+        // Attach event listener for Enter key to add new lines
+        const addEnterEvent = (input) => {
+            input.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault(); // Prevent form submission
+
+                    const totalInputs = linesContainer.querySelectorAll('input').length;
+
+                    // Prevent adding more than 10 lines
+                    if (totalInputs >= MAX_LINES) {
+                        alert("You can't add more than 10 lines!");
+                        return;
+                    }
+
+                    // Add a new input line if the limit is not reached
+                    if (input === linesContainer.lastElementChild) {
+                        const newInput = document.createElement('input');
+                        newInput.type = 'text';
+                        newInput.placeholder = "Type here and press Enter...";
+                        addEnterEvent(newInput); // Attach event listener to the new input
+                        linesContainer.appendChild(newInput);
+                    }
+
+                    // Move focus to the next input
+                    const nextInput = input.nextElementSibling;
+                    if (nextInput) {
+                        nextInput.focus();
+                    }
+                }
+
+                // Handle Backspace for clearing answers
+                if (event.key === 'Backspace' && input.value === "") {
+                    if (linesContainer.children.length > 1) {
+                        input.remove(); // Remove the input field
+                    }
+                }
+            });
+        };
+
+        // Attach Enter key event to all initial inputs
+        const existingInputs = linesContainer.querySelectorAll('input');
+        existingInputs.forEach((input) => {
+            addEnterEvent(input);
+        });
+
+        // Handle form submission when Next is clicked
+        const nextBtn = document.getElementById('nextBtn');
+        nextBtn.addEventListener('click', () => {
+            const inputs = linesContainer.querySelectorAll('input');
+            const answers = Array.from(inputs).map(input => input.value.trim()).filter(value => value !== "");
+            const finalAnswer = answers.join(' '); // Combine all answers into a single paragraph
+
+            if (!finalAnswer) {
+                alert("Please fill in the answers before moving to the next step!");
+                return;
+            }
+
+            // Submit the final answer to the database
+            console.log("Final Answer Submitted:", finalAnswer);
+
+            // Example AJAX or API call to submit the answer
+            /*
+            fetch('/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ answer: finalAnswer })
+            }).then(response => {
+                if (response.ok) {
+                    alert('Answer successfully submitted!');
+                } else {
+                    alert('Error submitting answer');
+                }
+            });
+            */
+        });
+    </script>
+</body>
+</html>
